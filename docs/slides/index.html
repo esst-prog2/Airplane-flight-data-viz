@@ -81,10 +81,10 @@
   <!-- 2 ========= The demo ========= -->
   <section>
     <div class="kicker">The demo — from a real run</div>
-    <h2>Three commands, one live map</h2>
+    <h2>Two commands, one live map</h2>
     <div class="two">
       <div>
-        <div class="term"><!-- REPLACE the numbers with today's real run before you present -->
+        <div class="term">
           <div class="cmd">flights ingest --once</div>
           <div class="out">landed (raw):  <span class="num">487</span></div>
           <div class="out">accepted: <span class="ok">487</span>   rejected: <span class="ok">0</span></div>
@@ -94,15 +94,16 @@
           <div class="out">staging / positions / transits / coverage <span class="ok">ok</span></div>
           <div class="out">last 24h: <span class="amber">~1,240</span> segments, <span class="amber">87%</span> known type</div>
         </div>
-        <div class="caption">Numbers are today's measurement. A clean live feed means ~0 rejects — that is a result, not a gap.</div>
+        <div class="caption">The two commands behind the map. A clean live feed means ~0 rejects — a result, not a gap.</div>
       </div>
       <div>
         <div class="shot"><img src="../dashboard.png" alt="The live dashboard: a 3D hexagon traffic-density map, a daily-presence curve, and a collection-coverage strip."></div>
-        <div class="caption">Open the dashboard, pick a day → 3D hexagon density map, the hour-by-hour curve, and where collection had gaps.</div>
+        <div class="caption">One day, captured. The dashboard is <strong class="cyan">live</strong> — pick any day since 17 Sept 2026.</div>
+        <p class="pill">flights-ce.duckdns.org</p>
       </div>
     </div>
     <aside class="notes">
-      ~90s. Run it live or from screenshots. ingest --once: one poll lands, staging shows what it refused (today ~0). build: rebuilds the star schema and prints the summary. Then open https://flights-ce.duckdns.org, pick a day, show the map + curve + a gap hour (or say there was none). Say out loud that every number is today's measurement.
+      ~90s. The two commands show how it runs (ingest --once lands one poll, ~0 rejects; build rebuilds the star schema). The real proof is live: open https://flights-ce.duckdns.org and pick any day since 17 Sept 2026 — this screenshot is just one older day. Invite them to explore the current day or any date. Don't present the terminal numbers as today's exact figures.
     </aside>
   </section>
 
