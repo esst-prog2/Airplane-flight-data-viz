@@ -47,10 +47,15 @@ def make_source():
         return FallbackSource(api, DbSource(dsn)) if dsn else api
     if snapshot:
         return SnapshotSource(snapshot)
+    # a snapshot committed next to this package is the frozen offline form
+    # (Streamlit Community Cloud): used when no live API or database is configured.
+    bundled = os.path.join(os.path.dirname(__file__), "flights_snapshot.sqlite")
+    if not dsn and os.path.exists(bundled):
+        return SnapshotSource(bundled)
     if not dsn:
         raise RuntimeError(
             "no data source: set DASHBOARD_API_URL, DASHBOARD_SNAPSHOT, "
-            "or DATABASE_URL / DASHBOARD_DSN"
+            "or DATABASE_URL / DASHBOARD_DSN, or commit dashboard/flights_snapshot.sqlite"
         )
     return DbSource(dsn)
 

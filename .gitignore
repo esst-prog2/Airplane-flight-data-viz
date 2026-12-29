@@ -16,8 +16,9 @@ Flights-backups/
 # downloaded source files (catalogues etc.): large, reproducible from the source
 data/
 
-# dev-built dashboard snapshot (the final one is shipped deliberately in chunk 5)
+# dev-built dashboard snapshots are ignored; the final shipped one is committed
 flights_snapshot.sqlite
+!dashboard/flights_snapshot.sqlite
 
 # local HyperFrames render workspace (scaffold + node deps; the composition source is video/index.html)
 video-render/

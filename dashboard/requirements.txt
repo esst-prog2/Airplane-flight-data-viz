@@ -1,0 +1,8 @@
+# Dependencies for the frozen offline dashboard on Streamlit Community Cloud.
+# Snapshot-only: SnapshotSource reads the committed SQLite via the standard
+# library (sqlite3), so no psycopg / h3 / API stack is needed here. Streamlit
+# Community Cloud finds this file because it sits next to the entrypoint
+# (dashboard/app.py); the repo-root requirements.txt (the collector's) is not used.
+streamlit>=1.37
+pydeck>=0.9
+plotly>=5.22
